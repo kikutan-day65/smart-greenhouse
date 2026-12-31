@@ -1,0 +1,5 @@
+**
+!pyproject.toml
+!uv.lock
+!services/publisher/pyproject.toml
+!services/publisher/src/**/*.py
