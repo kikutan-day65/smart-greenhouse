@@ -9,19 +9,19 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     PYTHONDONTWRITEBYTECODE=1
 
 COPY pyproject.toml uv.lock ./
-COPY services/publisher/pyproject.toml services/publisher/
+COPY services/publisher/pyproject.toml ./services/publisher/
 CMD ["python", "-m", "publisher"]
 
 FROM base AS development
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --package publisher --no-install-workspace
-COPY services/publisher/src/ services/publisher/src/
+COPY services/publisher/src/ ./services/publisher/src/
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --package publisher
 
 FROM base AS runtime
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --package publisher --no-default-groups --no-install-workspace
-COPY services/publisher/src/ services/publisher/src/
+COPY services/publisher/src/ ./services/publisher/src/
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --package publisher --no-default-groups --no-editable
