@@ -1,0 +1,5 @@
+services:
+  publisher:
+    image: smart-greenhouse-publisher:runtime
+    build:
+      target: runtime

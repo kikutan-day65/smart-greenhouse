@@ -1,0 +1,8 @@
+services:
+  publisher:
+    image: smart-greenhouse-publisher:development
+    build:
+      target: development
+    volumes:
+      - ./services/publisher/src:/app/services/publisher/src:ro
+      - ./services/publisher/tests:/app/services/publisher/tests:ro
