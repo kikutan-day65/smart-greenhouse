@@ -1,0 +1,5 @@
+services:
+  publisher:
+    build:
+      context: .
+      dockerfile: services/publisher/Dockerfile
